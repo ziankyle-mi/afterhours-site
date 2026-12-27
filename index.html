@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#15141d">
+  <title>Afterhours</title>
+  <meta name="description" content="A quiet study timer with pixel art, ambient sound and a garden that grows as you focus.">
+  <meta property="og:title" content="Afterhours">
+  <meta property="og:description" content="Study beside a rainy window, ride the last train or grow a tiny garden.">
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="./windowseat-details.png" as="image">
+  <link rel="preload" href="./windowseat.png" as="image">
+  <script type="module" crossorigin src="./assets/index-Dy2kkCkg.js"></script>
+  <link rel="stylesheet" crossorigin href="./assets/index-D6gQj27_.css">
+</head>
+<body>
+<main>
+  <header>
+    <h1><img src="./favicon.svg" width="34" height="34" alt="">Afterhours</h1>
+    <nav aria-label="Study space">
+      <button data-scene="window">Windowseat</button>
+      <button data-scene="train">Last Train</button>
+      <button data-scene="garden">Tiny Garden</button>
+    </nav>
+    <div class="tools">
+      <button class="icon" id="listen" aria-pressed="false" aria-label="Play Rain on glass"><i data-icon="headphones"></i></button>
+      <button class="icon" id="settings" aria-label="Settings"><i data-icon="gear"></i></button>
+    </div>
+  </header>
+  <div class="frame">
+    <canvas id="art" width="336" height="120" role="img" aria-label="A cat sleeps beside a rainy Tokyo window"></canvas>
+    <div id="room">
+      <button id="lamp" aria-label="Desk lamp" aria-pressed="true"></button>
+      <button id="notebook" aria-label="Open notebook" aria-haspopup="dialog"></button>
+      <button id="mug" aria-label="Customize room" aria-haspopup="dialog"></button>
+      <button id="cat" aria-label="Pet the cat"></button>
+      <span id="meow" role="status"></span>
+    </div>
+  </div>
+  <section class="session" aria-label="Study timer">
+    <div class="modes">
+      <button data-mode="focus">Focus</button>
+      <button data-mode="break">Break</button>
+    </div>
+    <button id="edit" aria-label="Edit duration" aria-describedby="clock" aria-haspopup="dialog">
+      <span id="clock" role="timer">25:00</span><i data-icon="pencil"></i>
+    </button>
+    <div class="actions">
+      <button id="start"><i data-icon="play"></i><span id="label">Start focus</span></button>
+      <button class="icon" id="reset" hidden aria-label="Reset timer"><i data-icon="reset"></i></button>
+    </div>
+    <div id="status" role="status"></div>
+  </section>
+  <button id="goal" aria-haspopup="dialog" hidden><i data-icon="pencil"></i><span></span></button>
+  <button id="progress" aria-label="Garden progress" aria-describedby="milestone" aria-haspopup="dialog" hidden>
+    <img src="./sprout.svg" width="24" height="24" alt=""><span id="milestone"></span><i data-icon="next"></i>
+  </button>
+  <div class="notes" role="status"><span id="storage"></span><span id="error"></span></div>
+</main>
+<dialog id="duration" aria-labelledby="duration-title">
+  <form id="length">
+    <div class="heading"><h2 id="duration-title">Focus duration</h2><button type="button" class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+    <div id="presets"></div>
+    <label class="row">Custom minutes <input type="number" inputmode="numeric" id="minutes" min="1" max="180" required></label>
+    <button class="save">Set duration</button>
+  </form>
+</dialog>
+<dialog id="options" aria-labelledby="options-title">
+  <div class="heading"><h2 id="options-title">Settings</h2><button class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <div class="row">
+    <label for="volume">Volume</label>
+    <div class="volume">
+      <button class="icon" id="mute" aria-label="Mute"><i data-icon="speaker"></i></button>
+      <input id="volume" type="range" min="0" max="100" value="40">
+    </div>
+  </div>
+  <label class="row">End chime<input id="chime" type="checkbox" role="switch"></label>
+  <label class="row">Immersive mode<input id="immersive" type="checkbox" role="switch"></label>
+  <details id="more">
+    <summary class="row">More options<i data-icon="next"></i></summary>
+    <button class="row" id="open-book" aria-haspopup="dialog">Notebook<i data-icon="next"></i></button>
+    <button class="row" id="open-decor" aria-haspopup="dialog">Customize room<i data-icon="next"></i></button>
+    <label class="row">Scene motion<input id="motion" type="checkbox" role="switch"></label>
+    <label class="row"><span>Use location for lighting<small id="sunlight" role="status"></small></span><input id="location" type="checkbox" role="switch"></label>
+    <button class="row" id="fullscreen"><span>Enter fullscreen</span><i data-icon="expand"></i></button>
+  </details>
+</dialog>
+<dialog id="book" aria-labelledby="book-title">
+  <div class="heading"><h2 id="book-title">Notebook</h2><button class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <label for="intention">This session</label>
+  <div class="task">
+    <input id="done" type="checkbox" aria-label="Mark goal complete">
+    <input id="intention" type="text" maxlength="100" placeholder="One thing to finish…" autofocus>
+  </div>
+  <label for="notes">Notes</label>
+  <textarea id="notes" rows="6" placeholder="Thoughts, ideas, things to remember…"></textarea>
+  <div class="book-footer"><small id="saved" role="status"></small><button id="new-goal">Clear goal</button></div>
+</dialog>
+<dialog id="decor" aria-labelledby="decor-title">
+  <div class="heading"><h2 id="decor-title">Customize room</h2><button class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <img id="preview" width="336" height="120" alt="Windowseat preview">
+  <div id="furnishings"></div>
+  <p id="unlock" role="status"></p>
+  <button class="save" id="use-room">Done</button>
+</dialog>
+<dialog id="growth" aria-labelledby="growth-title">
+  <div class="heading"><h2 id="growth-title">Tiny Garden</h2><button class="icon close" aria-label="Close"><i data-icon="close"></i></button></div>
+  <p id="total"></p>
+  <div class="bar"><span id="fill"></span></div>
+  <p id="next"></p>
+  <ol id="levels"></ol>
+
+</dialog>
+</body>
+</html>
